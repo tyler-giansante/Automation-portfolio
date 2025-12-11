@@ -1,0 +1,143 @@
+import { useEffect, useState } from "react";
+import { motion } from "framer-motion";
+import { ArrowRight, Github, Eye, Database, Shield, Zap, Radio } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { FloatingCode } from "./FloatingCode";
+
+const techStack = ["PostgreSQL", "Row Level Security", "Edge Functions", "Realtime"];
+
+export const HeroSection = () => {
+  const [currentTech, setCurrentTech] = useState(0);
+  const [visitorCount, setVisitorCount] = useState(1247);
+
+  useEffect(() => {
+    const interval = setInterval(() => {
+      setCurrentTech((prev) => (prev + 1) % techStack.length);
+    }, 2500);
+    return () => clearInterval(interval);
+  }, []);
+
+  // Simulate visitor count updates
+  useEffect(() => {
+    const interval = setInterval(() => {
+      setVisitorCount((prev) => prev + Math.floor(Math.random() * 3));
+    }, 5000);
+    return () => clearInterval(interval);
+  }, []);
+
+  return (
+    <section id="hero" className="relative min-h-screen flex items-center justify-center overflow-hidden">
+      {/* Background Effects */}
+      <div className="absolute inset-0 db-grid opacity-30" />
+      <div className="absolute inset-0 bg-gradient-radial from-primary/5 via-transparent to-transparent" />
+      
+      {/* Floating Code Elements */}
+      <FloatingCode />
+
+      {/* Main Content */}
+      <div className="relative z-10 section-container text-center">
+        <motion.div
+          initial={{ opacity: 0, y: 30 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.8 }}
+          className="max-w-4xl mx-auto"
+        >
+          {/* Badge */}
+          <motion.div
+            initial={{ opacity: 0, scale: 0.9 }}
+            animate={{ opacity: 1, scale: 1 }}
+            transition={{ delay: 0.2 }}
+            className="inline-flex items-center gap-2 px-4 py-2 rounded-full glass mb-8"
+          >
+            <span className="relative flex h-2 w-2">
+              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-primary opacity-75" />
+              <span className="relative inline-flex rounded-full h-2 w-2 bg-primary" />
+            </span>
+            <span className="text-sm text-muted-foreground">
+              <Eye className="w-3 h-3 inline mr-1" />
+              {visitorCount.toLocaleString()} developers visited
+            </span>
+          </motion.div>
+
+          {/* Headline */}
+          <motion.h1
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.3 }}
+            className="text-4xl sm:text-5xl lg:text-7xl font-bold mb-6"
+          >
+            <span className="gradient-text">Supabase</span>
+            <br />
+            <span className="text-foreground">Full Stack Specialist</span>
+          </motion.h1>
+
+          {/* Subtitle */}
+          <motion.p
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.4 }}
+            className="text-lg sm:text-xl text-muted-foreground mb-8 max-w-2xl mx-auto"
+          >
+            Building Scalable Applications with PostgreSQL & Real-time Features
+          </motion.p>
+
+          {/* Typing Tech Stack */}
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ delay: 0.5 }}
+            className="flex items-center justify-center gap-2 mb-10 font-mono text-sm"
+          >
+            <span className="text-muted-foreground">{">"}</span>
+            <div className="flex items-center gap-3">
+              {[Database, Shield, Zap, Radio].map((Icon, i) => (
+                <motion.span
+                  key={i}
+                  className={`flex items-center gap-1 px-3 py-1 rounded-md transition-all duration-300 ${
+                    i === currentTech ? "bg-primary/20 text-primary" : "text-muted-foreground"
+                  }`}
+                >
+                  <Icon className="w-4 h-4" />
+                  {techStack[i]}
+                </motion.span>
+              ))}
+            </div>
+          </motion.div>
+
+          {/* CTA Buttons */}
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.6 }}
+            className="flex flex-col sm:flex-row items-center justify-center gap-4"
+          >
+            <Button size="lg" className="gap-2 glow-green">
+              Explore Projects
+              <ArrowRight className="w-4 h-4" />
+            </Button>
+            <Button size="lg" variant="outline" className="gap-2">
+              <Github className="w-4 h-4" />
+              View GitHub
+            </Button>
+          </motion.div>
+        </motion.div>
+
+        {/* Scroll Indicator */}
+        <motion.div
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ delay: 1 }}
+          className="absolute bottom-10 left-1/2 -translate-x-1/2"
+        >
+          <motion.div
+            animate={{ y: [0, 10, 0] }}
+            transition={{ duration: 2, repeat: Infinity }}
+            className="w-6 h-10 rounded-full border-2 border-muted-foreground/30 flex items-start justify-center p-2"
+          >
+            <motion.div className="w-1.5 h-1.5 rounded-full bg-primary" />
+          </motion.div>
+        </motion.div>
+      </div>
+    </section>
+  );
+};
