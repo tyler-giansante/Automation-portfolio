@@ -1,7 +1,7 @@
 import { motion } from "framer-motion";
 import { useInView } from "framer-motion";
 import { useRef, useState } from "react";
-import { Send, Github, Linkedin, Twitter, Mail, CheckCircle } from "lucide-react";
+import { Send, Github, Linkedin, Mail, CheckCircle, MessageCircle, Phone } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
@@ -27,11 +27,30 @@ export const ContactSection = () => {
     });
   };
 
+  const contactMethods = [
+    { 
+      icon: Mail, 
+      label: "Email", 
+      value: "tyler.giansante1@gmail.com",
+      href: "mailto:tyler.giansante1@gmail.com"
+    },
+    { 
+      icon: Phone, 
+      label: "WhatsApp", 
+      value: "+1 (706) 664-5169",
+      href: "https://wa.me/17066645169"
+    },
+    { 
+      icon: MessageCircle, 
+      label: "Telegram", 
+      value: "@tyler0301",
+      href: "https://t.me/tyler0301"
+    },
+  ];
+
   const socialLinks = [
-    { icon: Github, href: "https://github.com", label: "GitHub" },
-    { icon: Linkedin, href: "https://linkedin.com", label: "LinkedIn" },
-    { icon: Twitter, href: "https://twitter.com", label: "Twitter" },
-    { icon: Mail, href: "mailto:hello@example.com", label: "Email" },
+    { icon: Github, href: "https://github.com/tyler-giansante", label: "GitHub" },
+    { icon: Linkedin, href: "https://linkedin.com/in/tyler-giansante", label: "LinkedIn" },
   ];
 
   return (
@@ -45,7 +64,7 @@ export const ContactSection = () => {
         >
           <span className="text-primary font-mono text-sm mb-4 block">// CONTACT</span>
           <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold mb-4">
-            Let's <span className="gradient-text">Connect</span>
+            Let's <span className="gradient-text">Build Together</span>
           </h2>
           <p className="text-muted-foreground max-w-2xl mx-auto">
             Have a project in mind? Let's discuss how Supabase can power your next application.
@@ -124,9 +143,6 @@ export const ContactSection = () => {
                     </>
                   )}
                 </Button>
-                <p className="text-xs text-muted-foreground text-center">
-                  Messages are stored securely in Supabase
-                </p>
               </form>
             )}
           </motion.div>
@@ -138,30 +154,33 @@ export const ContactSection = () => {
             transition={{ delay: 0.3 }}
             className="space-y-8"
           >
-            {/* Quick Info */}
+            {/* Contact Methods */}
             <div className="glass rounded-2xl p-8">
-              <h3 className="font-semibold mb-4">Quick Response</h3>
-              <p className="text-muted-foreground mb-6">
-                I typically respond within 24 hours. For urgent inquiries, 
-                feel free to reach out on LinkedIn or Twitter.
-              </p>
-              
+              <h3 className="font-semibold mb-6">Get in Touch</h3>
               <div className="space-y-4">
-                <div className="flex items-center gap-3">
-                  <div className="w-10 h-10 rounded-lg bg-primary/10 flex items-center justify-center">
-                    <Mail className="w-5 h-5 text-primary" />
-                  </div>
-                  <div>
-                    <p className="text-sm text-muted-foreground">Email</p>
-                    <p className="text-foreground">hello@supabase.dev</p>
-                  </div>
-                </div>
+                {contactMethods.map((method) => (
+                  <a
+                    key={method.label}
+                    href={method.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="flex items-center gap-4 p-4 rounded-xl bg-card border border-border hover:border-primary/50 transition-all group"
+                  >
+                    <div className="w-12 h-12 rounded-lg bg-primary/10 flex items-center justify-center flex-shrink-0 group-hover:bg-primary/20 transition-colors">
+                      <method.icon className="w-6 h-6 text-primary" />
+                    </div>
+                    <div className="flex-1 min-w-0">
+                      <p className="text-sm text-muted-foreground">{method.label}</p>
+                      <p className="text-foreground font-medium truncate">{method.value}</p>
+                    </div>
+                  </a>
+                ))}
               </div>
             </div>
 
             {/* Social Links */}
             <div className="glass rounded-2xl p-8">
-              <h3 className="font-semibold mb-4">Find Me Online</h3>
+              <h3 className="font-semibold mb-4">Connect on Social</h3>
               <div className="grid grid-cols-2 gap-4">
                 {socialLinks.map((link) => (
                   <a
@@ -169,30 +188,36 @@ export const ContactSection = () => {
                     href={link.href}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="flex items-center gap-3 p-4 rounded-xl bg-card border border-border hover:border-primary/50 transition-colors group"
+                    className="flex flex-col items-center gap-3 p-6 rounded-xl bg-card border border-border hover:border-primary/50 transition-colors group"
                   >
-                    <link.icon className="w-5 h-5 text-muted-foreground group-hover:text-primary transition-colors" />
-                    <span className="text-sm">{link.label}</span>
+                    <link.icon className="w-8 h-8 text-muted-foreground group-hover:text-primary transition-colors" />
+                    <span className="text-sm font-medium">{link.label}</span>
                   </a>
                 ))}
               </div>
             </div>
 
-            {/* Stats */}
+            {/* Availability */}
             <div className="glass rounded-2xl p-8">
-              <h3 className="font-semibold mb-4">By the Numbers</h3>
-              <div className="grid grid-cols-3 gap-4 text-center">
-                <div>
-                  <p className="text-2xl font-bold text-primary">50+</p>
-                  <p className="text-xs text-muted-foreground">Projects</p>
+              <h3 className="font-semibold mb-4">Availability</h3>
+              <div className="space-y-3">
+                <div className="flex items-center justify-between">
+                  <span className="text-sm text-muted-foreground">Response Time</span>
+                  <span className="text-sm text-primary font-medium">{"< 24 hours"}</span>
                 </div>
-                <div>
-                  <p className="text-2xl font-bold text-supabase-teal">3yr</p>
-                  <p className="text-xs text-muted-foreground">Experience</p>
+                <div className="flex items-center justify-between">
+                  <span className="text-sm text-muted-foreground">Timezone</span>
+                  <span className="text-sm text-foreground font-medium">EST (UTC-5)</span>
                 </div>
-                <div>
-                  <p className="text-2xl font-bold text-supabase-blue">99%</p>
-                  <p className="text-xs text-muted-foreground">Satisfaction</p>
+                <div className="flex items-center justify-between">
+                  <span className="text-sm text-muted-foreground">Status</span>
+                  <span className="flex items-center gap-2 text-sm">
+                    <span className="relative flex h-2 w-2">
+                      <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-primary opacity-75" />
+                      <span className="relative inline-flex rounded-full h-2 w-2 bg-primary" />
+                    </span>
+                    <span className="text-foreground font-medium">Available</span>
+                  </span>
                 </div>
               </div>
             </div>

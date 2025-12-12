@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
-import { ArrowRight, Github, Eye, Database, Shield, Zap, Radio } from "lucide-react";
+import { ArrowRight, Github, Database, Shield, Zap, Radio } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { FloatingCode } from "./FloatingCode";
 
@@ -8,7 +8,6 @@ const techStack = ["PostgreSQL", "Row Level Security", "Edge Functions", "Realti
 
 export const HeroSection = () => {
   const [currentTech, setCurrentTech] = useState(0);
-  const [visitorCount, setVisitorCount] = useState(1247);
 
   useEffect(() => {
     const interval = setInterval(() => {
@@ -17,13 +16,9 @@ export const HeroSection = () => {
     return () => clearInterval(interval);
   }, []);
 
-  // Simulate visitor count updates
-  useEffect(() => {
-    const interval = setInterval(() => {
-      setVisitorCount((prev) => prev + Math.floor(Math.random() * 3));
-    }, 5000);
-    return () => clearInterval(interval);
-  }, []);
+  const scrollToSection = (id: string) => {
+    document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' });
+  };
 
   return (
     <section id="hero" className="relative min-h-screen flex items-center justify-center overflow-hidden">
@@ -54,8 +49,7 @@ export const HeroSection = () => {
               <span className="relative inline-flex rounded-full h-2 w-2 bg-primary" />
             </span>
             <span className="text-sm text-muted-foreground">
-              <Eye className="w-3 h-3 inline mr-1" />
-              {visitorCount.toLocaleString()} developers visited
+              Available for new projects
             </span>
           </motion.div>
 
@@ -68,7 +62,7 @@ export const HeroSection = () => {
           >
             <span className="gradient-text">Supabase</span>
             <br />
-            <span className="text-foreground">Full Stack Specialist</span>
+            <span className="text-foreground">Full Stack Developer</span>
           </motion.h1>
 
           {/* Subtitle */}
@@ -78,7 +72,7 @@ export const HeroSection = () => {
             transition={{ delay: 0.4 }}
             className="text-lg sm:text-xl text-muted-foreground mb-8 max-w-2xl mx-auto"
           >
-            Building Scalable Applications with PostgreSQL & Real-time Features
+            Building enterprise-grade applications with PostgreSQL, real-time features, and scalable architecture
           </motion.p>
 
           {/* Typing Tech Stack */}
@@ -111,13 +105,22 @@ export const HeroSection = () => {
             transition={{ delay: 0.6 }}
             className="flex flex-col sm:flex-row items-center justify-center gap-4"
           >
-            <Button size="lg" className="gap-2 glow-green">
-              Explore Projects
+            <Button 
+              size="lg" 
+              className="gap-2 glow-green"
+              onClick={() => scrollToSection('projects')}
+            >
+              View Projects
               <ArrowRight className="w-4 h-4" />
             </Button>
-            <Button size="lg" variant="outline" className="gap-2">
+            <Button 
+              size="lg" 
+              variant="outline" 
+              className="gap-2"
+              onClick={() => window.open('https://github.com/tyler-giansante', '_blank')}
+            >
               <Github className="w-4 h-4" />
-              View GitHub
+              GitHub Profile
             </Button>
           </motion.div>
         </motion.div>
@@ -132,7 +135,8 @@ export const HeroSection = () => {
           <motion.div
             animate={{ y: [0, 10, 0] }}
             transition={{ duration: 2, repeat: Infinity }}
-            className="w-6 h-10 rounded-full border-2 border-muted-foreground/30 flex items-start justify-center p-2"
+            className="w-6 h-10 rounded-full border-2 border-muted-foreground/30 flex items-start justify-center p-2 cursor-pointer"
+            onClick={() => scrollToSection('expertise')}
           >
             <motion.div className="w-1.5 h-1.5 rounded-full bg-primary" />
           </motion.div>
