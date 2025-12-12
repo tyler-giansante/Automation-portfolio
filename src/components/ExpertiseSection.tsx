@@ -1,44 +1,44 @@
 import { motion } from "framer-motion";
 import { useInView } from "framer-motion";
 import { useRef } from "react";
-import { Play, Shield, Radio, Cloud, Clapperboard, Server } from "lucide-react";
+import { Plug, Network, Database, Shield, Briefcase, Box } from "lucide-react";
 
 const skills = [
   {
-    icon: Play,
-    name: "Streaming Protocols (HLS/DASH)",
+    icon: Plug,
+    name: "API Integration & Development",
     level: 95,
-    description: "Adaptive bitrate streaming, manifests, segmentation",
+    description: "RESTful/GraphQL APIs, OAuth 2.0, webhooks, rate limiting",
   },
   {
-    icon: Radio,
-    name: "Live Streaming & WebRTC",
+    icon: Network,
+    name: "Workflow Architecture & Design",
     level: 92,
-    description: "Ultra-low latency, RTMP ingestion, real-time delivery",
+    description: "Complex multi-step flows, conditional logic, error handling",
+  },
+  {
+    icon: Database,
+    name: "Data Transformation & ETL",
+    level: 90,
+    description: "JSON/XML parsing, data mapping, validation, enrichment",
   },
   {
     icon: Shield,
-    name: "DRM & Content Protection",
+    name: "Error Handling & Reliability",
+    level: 94,
+    description: "Retry logic, circuit breakers, monitoring, graceful degradation",
+  },
+  {
+    icon: Briefcase,
+    name: "Business Process Automation",
     level: 88,
-    description: "Widevine, FairPlay, PlayReady, token authentication",
+    description: "CRM, marketing, finance, HR workflows, process optimization",
   },
   {
-    icon: Clapperboard,
-    name: "Video Encoding & Transcoding",
-    level: 90,
-    description: "FFmpeg, H.264/H.265, multi-bitrate packaging",
-  },
-  {
-    icon: Cloud,
-    name: "CDN Integration & Optimization",
-    level: 87,
-    description: "Cloudflare, AWS CloudFront, edge caching strategies",
-  },
-  {
-    icon: Server,
-    name: "Media Server Infrastructure",
-    level: 89,
-    description: "Wowza, Nginx-RTMP, scalable origin architecture",
+    icon: Box,
+    name: "Integration Platform Mastery",
+    level: 93,
+    description: "n8n, Zapier, Make.com - custom nodes, advanced features",
   },
 ];
 
@@ -97,10 +97,10 @@ export const ExpertiseSection = () => {
         >
           <span className="text-primary font-mono text-sm mb-4 block">// EXPERTISE</span>
           <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold mb-4">
-            Video Streaming <span className="gradient-text">Mastery</span>
+            Automation <span className="gradient-text">Mastery</span>
           </h2>
           <p className="text-muted-foreground max-w-2xl mx-auto">
-            Deep expertise in video delivery, encoding, and scalable streaming infrastructure
+            Expert in designing and implementing production-grade workflow automation across n8n, Zapier, and Make.com platforms
           </p>
         </motion.div>
 
@@ -119,11 +119,11 @@ export const ExpertiseSection = () => {
         >
           <div className="absolute inset-0 db-grid opacity-20" />
           <h3 className="text-xl font-semibold mb-8 text-center relative z-10">
-            Streaming Pipeline Architecture
+            Automation Workflow Architecture
           </h3>
           
           <div className="flex flex-wrap items-center justify-center gap-4 sm:gap-8 relative z-10">
-            {["Ingest", "Transcode", "Package", "CDN", "Player", "Analytics"].map((item, i) => (
+            {["Trigger", "Validate", "Transform", "Route", "Execute", "Monitor"].map((item, i) => (
               <motion.div
                 key={item}
                 initial={{ opacity: 0, scale: 0 }}

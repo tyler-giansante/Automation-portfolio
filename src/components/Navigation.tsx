@@ -1,6 +1,6 @@
 import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { Play, Menu, X, Zap } from "lucide-react";
+import { Workflow, Menu, X, Zap } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
 const navItems = [
@@ -36,7 +36,7 @@ export const Navigation = () => {
           {/* Logo */}
           <a href="#hero" className="flex items-center gap-2 group">
             <div className="relative">
-              <Play className="w-8 h-8 text-primary transition-transform group-hover:scale-110" />
+              <Workflow className="w-8 h-8 text-primary transition-transform group-hover:scale-110" />
               <motion.div
                 className="absolute inset-0 bg-primary/20 rounded-full blur-lg"
                 animate={{ scale: [1, 1.2, 1], opacity: [0.5, 0.8, 0.5] }}
@@ -44,7 +44,7 @@ export const Navigation = () => {
               />
             </div>
             <span className="font-semibold text-lg">
-              <span className="gradient-text">Stream</span>
+              <span className="gradient-text">Automate</span>
               <span className="text-muted-foreground">.dev</span>
             </span>
           </a>
@@ -70,7 +70,7 @@ export const Navigation = () => {
                 <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-primary opacity-75" />
                 <span className="relative inline-flex rounded-full h-2 w-2 bg-primary" />
               </span>
-              <span>Streaming Live</span>
+              <span>Workflows Running</span>
             </div>
             <Button size="sm" className="gap-2">
               <Zap className="w-4 h-4" />

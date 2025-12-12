@@ -1,4 +1,4 @@
-import { Play, Heart } from "lucide-react";
+import { Workflow, Heart } from "lucide-react";
 
 export const Footer = () => {
   return (
@@ -7,19 +7,19 @@ export const Footer = () => {
         <div className="flex flex-col md:flex-row items-center justify-between gap-6">
           {/* Logo */}
           <div className="flex items-center gap-2">
-            <Play className="w-6 h-6 text-primary" />
+            <Workflow className="w-6 h-6 text-primary" />
             <span className="font-semibold">
-              <span className="gradient-text">Stream</span>
+              <span className="gradient-text">Automate</span>
               <span className="text-muted-foreground">.dev</span>
             </span>
           </div>
 
           {/* Built with */}
           <div className="flex items-center gap-2 text-sm text-muted-foreground">
-            <span>Streaming excellence with</span>
+            <span>Automation excellence with</span>
             <Heart className="w-4 h-4 text-destructive fill-destructive" />
             <span>and</span>
-            <span className="text-primary font-medium">cutting-edge tech</span>
+            <span className="text-primary font-medium">intelligent workflows</span>
           </div>
 
           {/* Copyright */}

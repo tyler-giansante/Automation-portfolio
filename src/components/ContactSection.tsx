@@ -64,10 +64,10 @@ export const ContactSection = () => {
         >
           <span className="text-primary font-mono text-sm mb-4 block">// CONTACT</span>
           <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold mb-4">
-            Let's <span className="gradient-text">Build Together</span>
+            Let's <span className="gradient-text">Automate Together</span>
           </h2>
           <p className="text-muted-foreground max-w-2xl mx-auto">
-            Need scalable video streaming infrastructure? Let's discuss how to deliver flawless live or on-demand content to your audience.
+            Ready to transform your business processes? Let's discuss how intelligent workflow automation can eliminate manual tasks and boost operational efficiency.
           </p>
         </motion.div>
 

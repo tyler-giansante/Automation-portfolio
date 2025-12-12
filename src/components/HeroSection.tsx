@@ -1,10 +1,10 @@
 import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
-import { ArrowRight, Github, Play, Radio, Tv, Zap } from "lucide-react";
+import { ArrowRight, Github, Workflow, Zap, Box, Link2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { FloatingCode } from "./FloatingCode";
 
-const techStack = ["HLS/DASH", "WebRTC", "FFmpeg", "CDN"];
+const techStack = ["n8n", "Zapier", "Make.com", "APIs"];
 
 export const HeroSection = () => {
   const [currentTech, setCurrentTech] = useState(0);
@@ -49,8 +49,8 @@ export const HeroSection = () => {
               <span className="relative inline-flex rounded-full h-2 w-2 bg-primary" />
             </span>
             <span className="text-sm text-muted-foreground flex items-center gap-2">
-              <Play className="w-3 h-3" />
-              Streaming 4K+ Content Daily
+              <Workflow className="w-3 h-3" />
+              10,000+ Workflows Executed Daily
             </span>
           </motion.div>
 
@@ -61,9 +61,9 @@ export const HeroSection = () => {
             transition={{ delay: 0.3 }}
             className="text-4xl sm:text-5xl lg:text-7xl font-bold mb-6"
           >
-            <span className="gradient-text">Video Streaming</span>
+            <span className="gradient-text">Automation Solutions</span>
             <br />
-            <span className="text-foreground">Solutions Engineer</span>
+            <span className="text-foreground">Engineer</span>
           </motion.h1>
 
           {/* Subtitle */}
@@ -73,7 +73,7 @@ export const HeroSection = () => {
             transition={{ delay: 0.4 }}
             className="text-lg sm:text-xl text-muted-foreground mb-8 max-w-2xl mx-auto"
           >
-            Building scalable live streaming platforms with adaptive bitrate delivery, DRM protection, and ultra-low latency
+            Architecting intelligent workflow automation with n8n, Zapier, and Make.com to eliminate manual tasks and scale business operations
           </motion.p>
 
           {/* Tech Stack */}
@@ -85,7 +85,7 @@ export const HeroSection = () => {
           >
             <span className="text-muted-foreground">{">"}</span>
             <div className="flex items-center gap-3">
-              {[Tv, Radio, Play, Zap].map((Icon, i) => (
+              {[Workflow, Zap, Box, Link2].map((Icon, i) => (
                 <motion.span
                   key={i}
                   className={`flex items-center gap-1 px-3 py-1 rounded-md transition-all duration-300 ${
@@ -111,7 +111,7 @@ export const HeroSection = () => {
               className="gap-2 glow-green"
               onClick={() => scrollToSection('projects')}
             >
-              View Streaming Projects
+              View Automation Projects
               <ArrowRight className="w-4 h-4" />
             </Button>
             <Button 

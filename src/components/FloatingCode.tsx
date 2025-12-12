@@ -1,12 +1,12 @@
 import { motion } from "framer-motion";
 
 const codeSnippets = [
-  { code: "HLS manifest", x: "10%", y: "20%", delay: 0 },
-  { code: "#EXTM3U", x: "80%", y: "15%", delay: 0.5 },
-  { code: 'bitrate: 5000k', x: "15%", y: "70%", delay: 1 },
-  { code: "WebRTC peer", x: "75%", y: "75%", delay: 1.5 },
-  { code: "ffmpeg -i", x: "5%", y: "45%", delay: 2 },
-  { code: "CDN edge", x: "85%", y: "50%", delay: 2.5 },
+  { code: "webhook trigger", x: "10%", y: "20%", delay: 0 },
+  { code: "n8n.workflow", x: "80%", y: "15%", delay: 0.5 },
+  { code: 'zapier.zap()', x: "15%", y: "70%", delay: 1 },
+  { code: "make.scenario", x: "75%", y: "75%", delay: 1.5 },
+  { code: "if/else logic", x: "5%", y: "45%", delay: 2 },
+  { code: "API.request", x: "85%", y: "50%", delay: 2.5 },
 ];
 
 const dataParticles = Array.from({ length: 15 }, (_, i) => ({
