@@ -67,7 +67,7 @@ export const ContactSection = () => {
             Let's <span className="gradient-text">Build Together</span>
           </h2>
           <p className="text-muted-foreground max-w-2xl mx-auto">
-            Have a project in mind? Let's discuss how Supabase can power your next application.
+            Need scalable video streaming infrastructure? Let's discuss how to deliver flawless live or on-demand content to your audience.
           </p>
         </motion.div>
 

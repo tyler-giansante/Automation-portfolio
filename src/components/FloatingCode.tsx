@@ -1,12 +1,12 @@
 import { motion } from "framer-motion";
 
 const codeSnippets = [
-  { code: "SELECT * FROM users", x: "10%", y: "20%", delay: 0 },
-  { code: "INSERT INTO projects", x: "80%", y: "15%", delay: 0.5 },
-  { code: '{ "id": "uuid" }', x: "15%", y: "70%", delay: 1 },
-  { code: "RLS: auth.uid()", x: "75%", y: "75%", delay: 1.5 },
-  { code: "CREATE TABLE", x: "5%", y: "45%", delay: 2 },
-  { code: "edge_function()", x: "85%", y: "50%", delay: 2.5 },
+  { code: "HLS manifest", x: "10%", y: "20%", delay: 0 },
+  { code: "#EXTM3U", x: "80%", y: "15%", delay: 0.5 },
+  { code: 'bitrate: 5000k', x: "15%", y: "70%", delay: 1 },
+  { code: "WebRTC peer", x: "75%", y: "75%", delay: 1.5 },
+  { code: "ffmpeg -i", x: "5%", y: "45%", delay: 2 },
+  { code: "CDN edge", x: "85%", y: "50%", delay: 2.5 },
 ];
 
 const dataParticles = Array.from({ length: 15 }, (_, i) => ({

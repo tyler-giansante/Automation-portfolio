@@ -1,44 +1,44 @@
 import { motion } from "framer-motion";
 import { useInView } from "framer-motion";
 import { useRef } from "react";
-import { Database, Shield, Radio, Cloud, GitBranch, Server } from "lucide-react";
+import { Play, Shield, Radio, Cloud, Clapperboard, Server } from "lucide-react";
 
 const skills = [
   {
-    icon: Database,
-    name: "PostgreSQL & Database Design",
+    icon: Play,
+    name: "Streaming Protocols (HLS/DASH)",
     level: 95,
-    description: "Complex schemas, migrations, indexing strategies",
-  },
-  {
-    icon: Shield,
-    name: "Authentication & Row Level Security",
-    level: 90,
-    description: "Multi-tenant security, OAuth, session management",
+    description: "Adaptive bitrate streaming, manifests, segmentation",
   },
   {
     icon: Radio,
-    name: "Realtime Subscriptions",
+    name: "Live Streaming & WebRTC",
+    level: 92,
+    description: "Ultra-low latency, RTMP ingestion, real-time delivery",
+  },
+  {
+    icon: Shield,
+    name: "DRM & Content Protection",
     level: 88,
-    description: "Live updates, presence, broadcast channels",
+    description: "Widevine, FairPlay, PlayReady, token authentication",
+  },
+  {
+    icon: Clapperboard,
+    name: "Video Encoding & Transcoding",
+    level: 90,
+    description: "FFmpeg, H.264/H.265, multi-bitrate packaging",
   },
   {
     icon: Cloud,
-    name: "Storage & Edge Functions",
-    level: 85,
-    description: "File management, serverless APIs, webhooks",
-  },
-  {
-    icon: GitBranch,
-    name: "Migrations & Backups",
-    level: 92,
-    description: "Version control, CI/CD, disaster recovery",
+    name: "CDN Integration & Optimization",
+    level: 87,
+    description: "Cloudflare, AWS CloudFront, edge caching strategies",
   },
   {
     icon: Server,
-    name: "Performance Optimization",
-    level: 87,
-    description: "Query optimization, connection pooling, caching",
+    name: "Media Server Infrastructure",
+    level: 89,
+    description: "Wowza, Nginx-RTMP, scalable origin architecture",
   },
 ];
 
@@ -97,10 +97,10 @@ export const ExpertiseSection = () => {
         >
           <span className="text-primary font-mono text-sm mb-4 block">// EXPERTISE</span>
           <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold mb-4">
-            Supabase <span className="gradient-text">Mastery</span>
+            Video Streaming <span className="gradient-text">Mastery</span>
           </h2>
           <p className="text-muted-foreground max-w-2xl mx-auto">
-            Deep expertise across the entire Supabase ecosystem, from database design to real-time features
+            Deep expertise in video delivery, encoding, and scalable streaming infrastructure
           </p>
         </motion.div>
 
@@ -119,11 +119,11 @@ export const ExpertiseSection = () => {
         >
           <div className="absolute inset-0 db-grid opacity-20" />
           <h3 className="text-xl font-semibold mb-8 text-center relative z-10">
-            Full Stack Architecture
+            Streaming Pipeline Architecture
           </h3>
           
           <div className="flex flex-wrap items-center justify-center gap-4 sm:gap-8 relative z-10">
-            {["Frontend", "Edge Functions", "PostgreSQL", "Realtime", "Storage"].map((item, i) => (
+            {["Ingest", "Transcode", "Package", "CDN", "Player", "Analytics"].map((item, i) => (
               <motion.div
                 key={item}
                 initial={{ opacity: 0, scale: 0 }}
@@ -134,7 +134,7 @@ export const ExpertiseSection = () => {
                 <div className="px-6 py-3 rounded-xl bg-card border border-border text-sm font-medium">
                   {item}
                 </div>
-                {i < 4 && (
+                {i < 5 && (
                   <motion.div
                     className="hidden sm:block absolute top-1/2 -right-4 sm:-right-6 w-4 sm:w-8 h-px bg-gradient-to-r from-primary/50 to-transparent"
                     initial={{ scaleX: 0 }}

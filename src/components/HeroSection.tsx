@@ -1,10 +1,10 @@
 import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
-import { ArrowRight, Github, Database, Shield, Zap, Radio } from "lucide-react";
+import { ArrowRight, Github, Play, Radio, Tv, Zap } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { FloatingCode } from "./FloatingCode";
 
-const techStack = ["PostgreSQL", "Row Level Security", "Edge Functions", "Realtime"];
+const techStack = ["HLS/DASH", "WebRTC", "FFmpeg", "CDN"];
 
 export const HeroSection = () => {
   const [currentTech, setCurrentTech] = useState(0);
@@ -48,8 +48,9 @@ export const HeroSection = () => {
               <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-primary opacity-75" />
               <span className="relative inline-flex rounded-full h-2 w-2 bg-primary" />
             </span>
-            <span className="text-sm text-muted-foreground">
-              Available for new projects
+            <span className="text-sm text-muted-foreground flex items-center gap-2">
+              <Play className="w-3 h-3" />
+              Streaming 4K+ Content Daily
             </span>
           </motion.div>
 
@@ -60,9 +61,9 @@ export const HeroSection = () => {
             transition={{ delay: 0.3 }}
             className="text-4xl sm:text-5xl lg:text-7xl font-bold mb-6"
           >
-            <span className="gradient-text">Supabase</span>
+            <span className="gradient-text">Video Streaming</span>
             <br />
-            <span className="text-foreground">Full Stack Developer</span>
+            <span className="text-foreground">Solutions Engineer</span>
           </motion.h1>
 
           {/* Subtitle */}
@@ -72,10 +73,10 @@ export const HeroSection = () => {
             transition={{ delay: 0.4 }}
             className="text-lg sm:text-xl text-muted-foreground mb-8 max-w-2xl mx-auto"
           >
-            Building enterprise-grade applications with PostgreSQL, real-time features, and scalable architecture
+            Building scalable live streaming platforms with adaptive bitrate delivery, DRM protection, and ultra-low latency
           </motion.p>
 
-          {/* Typing Tech Stack */}
+          {/* Tech Stack */}
           <motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
@@ -84,7 +85,7 @@ export const HeroSection = () => {
           >
             <span className="text-muted-foreground">{">"}</span>
             <div className="flex items-center gap-3">
-              {[Database, Shield, Zap, Radio].map((Icon, i) => (
+              {[Tv, Radio, Play, Zap].map((Icon, i) => (
                 <motion.span
                   key={i}
                   className={`flex items-center gap-1 px-3 py-1 rounded-md transition-all duration-300 ${
@@ -110,7 +111,7 @@ export const HeroSection = () => {
               className="gap-2 glow-green"
               onClick={() => scrollToSection('projects')}
             >
-              View Projects
+              View Streaming Projects
               <ArrowRight className="w-4 h-4" />
             </Button>
             <Button 

@@ -2,7 +2,7 @@ import { Navigation } from "@/components/Navigation";
 import { HeroSection } from "@/components/HeroSection";
 import { ExpertiseSection } from "@/components/ExpertiseSection";
 import { ProjectsSection } from "@/components/ProjectsSection";
-import { RealtimeSection } from "@/components/RealtimeSection";
+import { StreamingCapabilitiesSection } from "@/components/StreamingCapabilitiesSection";
 import { ContactSection } from "@/components/ContactSection";
 import { Footer } from "@/components/Footer";
 
@@ -14,7 +14,7 @@ const Index = () => {
         <HeroSection />
         <ExpertiseSection />
         <ProjectsSection />
-        <RealtimeSection />
+        <StreamingCapabilitiesSection />
         <ContactSection />
       </main>
       <Footer />
